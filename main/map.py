@@ -26,8 +26,8 @@ class Map:
             self.wraps = False
             self.obstacles = set()
 
-        elif map_id == 3:
-            # Carte 3 : 25x25 fermée - coins en L, barres latérales et deux T centraux
+        elif map_id == 4:
+            # Carte 4 : 25x25 fermée - coins en L, barres latérales et deux T centraux
             self.width = 25
             self.height = 25
             self.wraps = False
@@ -55,8 +55,8 @@ class Map:
                 (12, 16), (12, 17), (12, 18),
             }
 
-        elif map_id == 4:
-            # Carte 4 : 24x24 traversante - couloirs verticaux, poche haute droite et chicanes
+        elif map_id == 3:
+            # Carte 3 : 24x24 traversante - couloirs verticaux, poche haute droite et chicanes
             self.width = 24
             self.height = 24
             self.wraps = True
@@ -112,7 +112,7 @@ class Map:
         """Dessine le fond de la carte, la grille et les obstacles."""
 
         # 1. Remplir le fond de la fenêtre
-        screen.fill((20, 20, 20))
+        screen.fill((78, 158, 72))
 
         # 2. Dessiner une grille visuelle discrète
         window_width = self.width * self.cell_size
@@ -121,7 +121,7 @@ class Map:
         for x in range(0, window_width, self.cell_size):
             for y in range(0, window_height, self.cell_size):
                 rect = pygame.Rect(x, y, self.cell_size, self.cell_size)
-                pygame.draw.rect(screen, (30, 30, 30), rect, 1)  # Ligne grise fine
+                pygame.draw.rect(screen, (66, 138, 61), rect, 1) 
 
         # 3. Dessiner les obstacles s'il y en a
         for obs_x, obs_y in self.obstacles:
@@ -131,9 +131,13 @@ class Map:
                 self.cell_size,
                 self.cell_size
             )
-            pygame.draw.rect(screen, (100, 100, 100), obstacle_rect)  # Gris clair pour les murs
+            pygame.draw.rect(screen, (122, 74, 40), obstacle_rect) 
 
-        # 4. Bordure visible si la carte n'est pas traversante (ex: Carte 2)
+        # Si la carte est fermée, ajouter les cases de la bordure comme obstacles
         if not self.wraps:
-            border_rect = pygame.Rect(0, 0, window_width, window_height)
-            pygame.draw.rect(screen, (220, 75, 75), border_rect, 4) 
+            for x in range(self.width):
+                self.obstacles.add((x, 0))
+                self.obstacles.add((x, self.height - 1))
+            for y in range(self.height):
+                self.obstacles.add((0, y))
+                self.obstacles.add((self.width - 1, y))

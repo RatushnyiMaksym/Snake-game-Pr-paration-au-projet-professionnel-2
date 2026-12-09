@@ -66,6 +66,6 @@ class Snake:
             )
 
             # Tête plus claire que le reste du corps
-            color = (0, 255, 0) if index == 0 else (0, 180, 0)
+            color = (51, 146, 255) if index == 0 else (23, 116, 222)
             pygame.draw.rect(screen, color, rect)
 

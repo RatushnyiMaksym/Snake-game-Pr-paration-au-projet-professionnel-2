@@ -127,7 +127,8 @@ class GamePanel:
 
         if self.game.is_game_over() and self.timer_running:
             self.stop_timer()
-            self.titleLabel.set_text("Game Over! (R to restart)")
+            self.titleLabel.change_object_id("#gameOverLabel")
+            self.titleLabel.set_text("Game over! Press R to restart")
 
         self.update_timer()
 
@@ -140,6 +141,7 @@ class GamePanel:
                 self.game.reset()
                 self._apply_cell_size()
                 self.scoreLabel.set_text("Score : 0")
+                self.titleLabel.change_object_id("#title")
                 self.titleLabel.set_text("Good luck !")
                 self.start_time = pygame.time.get_ticks()
                 self.elapsed_time = 0

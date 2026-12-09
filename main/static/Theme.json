@@ -62,6 +62,16 @@
       "dark_bg": "#94C1D1"
     }
   },
+  "#gameOverLabel": {
+    "colours": {
+      "normal_text": "#D9D9D9"
+    },
+    "font": {
+      "name": "itim",
+      "size": "38",
+      "regular_path": "main/static/fonts/Itim/Itim-Regular.ttf"
+    }
+  },
   "#title": {
     "colours": {
       "normal_text": "#D9D9D9"
