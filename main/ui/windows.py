@@ -1,15 +1,14 @@
-from ui.panelFactory import PanelFactory
-
+from pathlib import Path
 import pygame
 import pygame_gui
-
-from pathlib import Path
+from ui.panelFactory import PanelFactory
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # .../main
 STATIC_DIR = BASE_DIR / "static"
 
 theme_path = STATIC_DIR / "Theme.json"
 apple_path = STATIC_DIR / "images" / "svg" / "apple.svg"
+
 
 class Windows:
 
@@ -31,7 +30,7 @@ class Windows:
             anchors={"left": "left", "right": "right", "bottom": "bottom"},
         )
         APPLE_SIZE = 52
-        
+
         apple_surface = pygame.image.load_sized_svg(str(apple_path), (APPLE_SIZE, APPLE_SIZE))
         self.apple = pygame_gui.elements.UIImage(
             relative_rect=pygame.Rect(-APPLE_SIZE - 60, -self.grassHeight - APPLE_SIZE + 3, APPLE_SIZE, APPLE_SIZE),
@@ -40,29 +39,46 @@ class Windows:
             anchors={"right": "right", "bottom": "bottom"},
         )
 
-
-
     def run(self):
         self.running = True
         while self.running:
-            time = self.clock.tick(60) / 1000
+            dt = self.clock.tick(60) / 1000
 
             for ev in pygame.event.get():
                 if ev.type == pygame.QUIT:
                     self.running = False
                 elif ev.type == pygame.VIDEORESIZE:
                     self.manager.set_window_resolution(ev.size)
+                elif ev.type == pygame.KEYDOWN and ev.key == pygame.K_F1:
+                    self.manager.set_visual_debug_mode(
+                        not self.manager.visual_debug_active
+                    )
+
+
 
                 self.manager.process_events(ev)
-                self.currentPanel.handleEvent(ev)
-            self.manager.update(time)
+                if ev.type == pygame_gui.UI_BUTTON_PRESSED:
+                    ui_el = getattr(ev, "ui_element", None)
+                    if ui_el is not None:
+                        print("GUI button pressed:", getattr(ui_el, "most_specific_combined_id", ui_el))
+                if self.currentPanel is not None:
+                    self.currentPanel.handleEvent(ev)
+
+            self.manager.update(dt)
+            if hasattr(self.currentPanel, "update"):
+                self.currentPanel.update(dt * 1000)
+
             self.screen.fill(self.bgColor)
+            if hasattr(self.currentPanel, "draw_game"):
+                self.currentPanel.draw_game(self.screen)
             self.manager.draw_ui(self.screen)
             pygame.display.update()
-            self.manager.set_visual_debug_mode(True)
+
         pygame.quit()
 
-
-    def navigationPanel(self, type="home"):
-        self.currentPanel.kill()
-        self.currentPanel = PanelFactory(self.manager, self).createPanel(type)
+    def navigationPanel(self, panel_type="home", **kwargs):
+        if self.currentPanel is not None:
+            self.currentPanel.kill()
+        self.currentPanel = PanelFactory(self.manager, self).createPanel(
+            panel_type, **kwargs
+        )

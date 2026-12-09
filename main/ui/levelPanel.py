@@ -1,16 +1,11 @@
 import pygame
 import pygame_gui
-from map import Map
 from utils.buttonMaker import make_button
 from utils.placeHolderMaker import makePlaceholder
 
-
 NB_CARDS = 4
 BTN_W, BTN_GAP = 247, 30
-MIN_DIFFICULTY, MAX_DIFFICULTY = 1, 3
-
-
-
+MIN_DIFFICULTY, MAX_DIFFICULTY = 1, 4
 
 
 class LevelPanel:
@@ -18,7 +13,6 @@ class LevelPanel:
         self.manager = manager
         self.win = win
         w, h = self.win.screen.get_size()
-
 
         self.panelPseudo = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(20, -50, 260, 200),
@@ -41,7 +35,6 @@ class LevelPanel:
         )
         self.pseudoEntry.set_text_length_limit(16)
 
-
         self.panel = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(20, -50, w - 300 - 20, 820),
             manager=self.manager,
@@ -49,7 +42,6 @@ class LevelPanel:
             anchors={"left": "left", "left_target": self.panelPseudo, "centery": "centery"},
         )
         wP = self.panel.get_abs_rect().width
-
 
         self.panelTitle = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(0, 0, wP, 160),
@@ -66,7 +58,6 @@ class LevelPanel:
             object_id="#title",
             anchors={"center": "center"},
         )
-
 
         self.panelCards = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(0, 170, wP, 400),
@@ -106,7 +97,6 @@ class LevelPanel:
             self.cardButtons.append(button)
         self.selectMap(0)
 
-
         yDiff = 20 + card + 5 + 50 + 30
         self.difficultyLabel = pygame_gui.elements.UILabel(
             relative_rect=pygame.Rect(-60, yDiff, 220, 50),
@@ -121,11 +111,10 @@ class LevelPanel:
             container=self.panelCards,
             anchors={"centerx": "centerx", "top": "top"},
         )
-        self.difficultyEntry.set_allowed_characters("numbers")
+        self.difficultyEntry.set_allowed_characters(["1", "2", "3", "4"])
         self.difficultyEntry.set_text_length_limit(1)
         self.difficultyEntry.set_text(str(MIN_DIFFICULTY))
-
-
+        
         self.panelButton = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(0, 590, wP, 130),
             manager=self.manager,
@@ -135,7 +124,9 @@ class LevelPanel:
         )
         offset = (BTN_W + BTN_GAP) // 2
         y = (130 - 81) // 2
-        self.back_button = make_button("←", -offset, y, self.manager, panel=self.panelButton,object_id="#backButton")
+        self.back_button = make_button(
+            "←", -offset, y, self.manager, panel=self.panelButton, object_id="#backButton"
+        )
         self.go_button = make_button("Start", offset, y, self.manager, panel=self.panelButton)
 
     def selectMap(self, index):
@@ -154,7 +145,6 @@ class LevelPanel:
         value = int(text) if text else MIN_DIFFICULTY
         return max(MIN_DIFFICULTY, min(MAX_DIFFICULTY, value))
 
-
     def show(self):
         self.panelPseudo.show()
         self.panel.show()
@@ -165,13 +155,23 @@ class LevelPanel:
 
     def handleEvent(self, event):
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
-            if event.ui_element in self.cardButtons:
-                self.selectMap(self.cardButtons.index(event.ui_element))
-            if event.ui_element == self.back_button:
+            ui_el = getattr(event, "ui_element", None)
+            if ui_el in self.cardButtons:
+                self.selectMap(self.cardButtons.index(ui_el))
+            elif ui_el == self.back_button:
                 self.win.navigationPanel("home")
-            if event.ui_element == self.go_button:
-                print("Start :", self.getPseudo() or "(sans pseudo)", "| difficulte", self.getDifficulty())
-                self.win.navigationPanel("start")
+            elif ui_el == self.go_button:
+                difficulty = self.getDifficulty()
+                self.difficultyEntry.set_text(str(difficulty))
+                map_id = self.selectedMap + 1
+                pseudo = self.getPseudo()
+                print("Start :", pseudo or "(sans pseudo)", "| difficulte", difficulty, "| map", map_id)
+                self.win.navigationPanel(
+                    "start",
+                    map_id=map_id,
+                    difficulty=difficulty,
+                    pseudo=pseudo,
+                )
         elif event.type == pygame_gui.UI_TEXT_ENTRY_FINISHED:
-            if event.ui_element == self.difficultyEntry:
+            if getattr(event, "ui_element", None) == self.difficultyEntry:
                 self.difficultyEntry.set_text(str(self.getDifficulty()))

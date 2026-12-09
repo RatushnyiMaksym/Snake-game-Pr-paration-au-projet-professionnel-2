@@ -104,9 +104,9 @@
       "shadow_width": "0"
     }
   },
-  "#panelMap" : {
+  "#panelMap": {
     "colours": {
-      "dark_bg": "#7B99A6",
+      "dark_bg": "#00000000",
       "normal_border": "#00000000"
     },
     "misc": {
@@ -114,10 +114,9 @@
       "shadow_width": "0",
       "shape": "rounded_rectangle",
       "shape_corner_radius": "10"
-
     }
   },
-   "#cardButton": {
+  "#cardButton": {
     "colours": {
       "normal_bg": "#00000000",
       "hovered_bg": "#FFFFFF30",

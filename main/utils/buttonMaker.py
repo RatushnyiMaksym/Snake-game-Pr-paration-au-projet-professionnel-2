@@ -1,13 +1,18 @@
 import pygame
 import pygame_gui
 
+DEFAULT_BUTTON_SIZE = (247, 81)
 
-def make_button(text, x, y, manager,panel=None,BTN_W= 247 ,BTN_H = 81 ,id="",**anchors):
+
+def make_button(text, x, y, manager, panel=None, object_id=None, size=DEFAULT_BUTTON_SIZE):
+    width, height = size
+    anchors = {"centerx": "centerx", "top": "top"} if panel is not None else None
+
     return pygame_gui.elements.UIButton(
-        relative_rect=pygame.Rect(x, y, BTN_W, BTN_H),
+        relative_rect=pygame.Rect(x, y, width, height),
         text=text,
         manager=manager,
         container=panel,
-        object_id=id,
-        anchors={"centerx": "centerx", "top": "top", **anchors},
+        object_id=object_id,
+        anchors=anchors,
     )

@@ -1,8 +1,7 @@
 import pygame
-
-from .snake import Snake
-from .map import Map
-from .fruit import Fruit
+from snake import Snake
+from map import Map
+from fruit import Fruit
 
 # ============================================================
 # CONFIGURATION
@@ -18,10 +17,10 @@ BASE_MOVE_INTERVAL = 200
 
 # Speed multiplier for each difficulty.
 SPEED_MULTIPLIERS = {
-    1: 1.00,
-    2: 1.25,
-    3: 1.50,
-    4: 1.75,
+    1: 1.25,
+    2: 1.75,
+    3: 2.25,
+    4: 2.75,
 }
 
 # Points obtained when eating a fruit.
