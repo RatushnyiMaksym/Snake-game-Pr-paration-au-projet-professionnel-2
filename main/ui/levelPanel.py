@@ -167,12 +167,11 @@ class LevelPanel:
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
             if event.ui_element in self.cardButtons:
                 self.selectMap(self.cardButtons.index(event.ui_element))
-            match event.ui_element:
-                case self.back_button:
-                    self.win.navigationPanel("home")
-                case self.go_button:
-                    print("Start :", self.getPseudo() or "(sans pseudo)", "| difficulte", self.getDifficulty())
-                    self.win.navigationPanel("start")
+            if event.ui_element == self.back_button:
+                self.win.navigationPanel("home")
+            if event.ui_element == self.go_button:
+                print("Start :", self.getPseudo() or "(sans pseudo)", "| difficulte", self.getDifficulty())
+                self.win.navigationPanel("start")
         elif event.type == pygame_gui.UI_TEXT_ENTRY_FINISHED:
             if event.ui_element == self.difficultyEntry:
                 self.difficultyEntry.set_text(str(self.getDifficulty()))

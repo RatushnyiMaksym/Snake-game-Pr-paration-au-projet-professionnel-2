@@ -55,15 +55,12 @@ class HomePanel:
 
     def handleEvent(self, event):
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
-
-            match event.ui_element:
-                case self.play_button:
-                    print("Play")
-                    self.win.navigationPanel("level")
-                case self.infos_button:
-                    self.win.navigationPanel("infos")
-
-                case self.settings_button:
-                    self.win.navigationPanel("settings")
+            if event.ui_element == self.play_button:
+                print("Play")
+                self.win.navigationPanel("level")
+            if event.ui_element == self.infos_button:
+                self.win.navigationPanel("infos")
+            if event.ui_element == self.settings_button:
+                self.win.navigationPanel("settings")  
 
 

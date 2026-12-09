@@ -7,6 +7,8 @@ class GamePanel:
         self.manager = manager
         self.win = win
         # pour un chrono
+        self.timer_running = True
+        self.elapsed_time = 0
         self.start_time = pygame.time.get_ticks()
         self.TIMER_EVENT = pygame.USEREVENT + 1
         pygame.time.set_timer(self.TIMER_EVENT, 100)

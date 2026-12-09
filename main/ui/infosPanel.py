@@ -36,6 +36,5 @@ class InfosPanel:
 
     def handleEvent(self, event):
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
-            match event.ui_element:
-                case self.back_button:
-                    self.win.navigationPanel("home")
+            if event.ui_element == self.back_button:
+                self.win.navigationPanel("home")

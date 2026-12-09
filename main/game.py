@@ -1,8 +1,8 @@
 import pygame
 
-from snake import Snake
-from map import Map
-from fruit import Fruit
+from .snake import Snake
+from .map import Map
+from .fruit import Fruit
 
 # ============================================================
 # CONFIGURATION
