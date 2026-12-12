@@ -123,14 +123,22 @@ class GamePanel:
         self.game.update(delta_ms)
 
         if self.game.get_score() != prev_score:
+<<<<<<< HEAD
             self.win.sound.play("eat") 
+=======
+>>>>>>> 73e71e24a3a12b2150869a8a705282266c96bee8
             self.scoreLabel.set_text(f"Score : {self.game.get_score()}")
 
         if self.game.is_game_over() and self.timer_running:
             self.stop_timer()
+<<<<<<< HEAD
             self.win.sound.play("death") 
             self.titleLabel.change_object_id("#gameOverLabel")
             self.titleLabel.set_text(f"Game over {self.pseudo} ! Press R to restart")
+=======
+            self.titleLabel.change_object_id("#gameOverLabel")
+            self.titleLabel.set_text("Game over! Press R to restart")
+>>>>>>> 73e71e24a3a12b2150869a8a705282266c96bee8
 
         self.update_timer()
 
