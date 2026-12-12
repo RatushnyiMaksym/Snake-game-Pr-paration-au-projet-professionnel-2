@@ -14,7 +14,7 @@ MUSIC_FILE = "music.mp3"
 
 class SoundManager:
     def __init__(self, settings):
-        self.settings = settings            # le MEME dictionnaire que win.settings
+        self.settings = settings            
         self.enabled = False
         self.effects = {}
 
@@ -22,7 +22,8 @@ class SoundManager:
             if not pygame.mixer.get_init():
                 pygame.mixer.init()
             self.enabled = True
-        except pygame.error as error:       # pas de carte son : le jeu doit quand meme demarrer
+        except pygame.error as error:       
+            
             print("Audio indisponible :", error)
             return
 

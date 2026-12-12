@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from functools import lru_cache
 from pathlib import Path
 import pygame
@@ -37,14 +36,3 @@ def loadMapImage(number, size):
     square = pygame.Surface((size, size), pygame.SRCALPHA)
     square.blit(scaled, ((size - scaled.get_width()) // 2, (size - scaled.get_height()) // 2))
     return roundCorners(square, 20)
-=======
-
-import pygame
-
-def makePlaceholder(size):
-    """Image provisoire (gris arrondi). A remplacer plus tard par set_image()."""
-    surf = pygame.Surface((size, size), pygame.SRCALPHA)
-    pygame.draw.rect(surf, (217, 217, 217), surf.get_rect(), border_radius=20)
-    pygame.draw.rect(surf, (120, 120, 120), surf.get_rect(), width=3, border_radius=20)
-    return surf
->>>>>>> 73e71e24a3a12b2150869a8a705282266c96bee8
