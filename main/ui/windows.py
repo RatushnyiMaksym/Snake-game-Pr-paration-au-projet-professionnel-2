@@ -2,6 +2,7 @@ from pathlib import Path
 import pygame
 import pygame_gui
 from ui.panelFactory import PanelFactory
+from utils.soundManager import SoundManager
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # .../main
 STATIC_DIR = BASE_DIR / "static"
@@ -19,9 +20,15 @@ class Windows:
         self.grassHeight = 110
         self.screen = pygame.display.set_mode(self.windowSize, pygame.RESIZABLE)
         pygame.display.set_caption("Snake Game")
+
+        self.settings = {"music": 70, "effects": 70, "muted": False}
+        self.sound = SoundManager(self.settings)
+        self.sound.playMusic()  
+        
         self.currentPanel = PanelFactory(self.manager, self).createPanel("home")
         self.clock = pygame.time.Clock()
         self.running = False
+
 
         self.grass = pygame_gui.elements.UIPanel(
             relative_rect=pygame.Rect(0, -self.grassHeight, self.windowSize[0], self.grassHeight),
@@ -58,6 +65,7 @@ class Windows:
 
                 self.manager.process_events(ev)
                 if ev.type == pygame_gui.UI_BUTTON_PRESSED:
+                    self.sound.play("click") 
                     ui_el = getattr(ev, "ui_element", None)
                     if ui_el is not None:
                         print("GUI button pressed:", getattr(ui_el, "most_specific_combined_id", ui_el))

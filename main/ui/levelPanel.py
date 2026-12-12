@@ -1,7 +1,7 @@
 import pygame
 import pygame_gui
 from utils.buttonMaker import make_button
-from utils.placeHolderMaker import makePlaceholder
+from utils.placeHolderMaker import loadMapImage          
 
 NB_CARDS = 4
 BTN_W, BTN_GAP = 247, 30
@@ -74,7 +74,7 @@ class LevelPanel:
             x = margin + i * (card + gap)
             image = pygame_gui.elements.UIImage(
                 relative_rect=pygame.Rect(x, 20, card, card),
-                image_surface=makePlaceholder(card),
+                image_surface=loadMapImage(i + 1, card),
                 manager=self.manager,
                 container=self.panelCards,
             )

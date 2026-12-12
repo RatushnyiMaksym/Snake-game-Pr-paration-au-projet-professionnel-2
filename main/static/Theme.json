@@ -145,5 +145,28 @@
       "shape_corner_radius": "20",
       "border_width": "4"
     }
+  },
+  "#infosBox": {
+    "colours": {
+      "dark_bg": "#D9D9D9",
+      "normal_bg": "#D9D9D9",
+      "normal_text": "#000000",
+      "normal_border": "#94C1D1"
+    },
+    "font": {
+      "name": "itim",
+      "size": "20",
+      "regular_path": "main/static/fonts/Itim/Itim-Regular.ttf"
+    },
+    "misc": {
+      "shape": "rounded_rectangle",
+      "shape_corner_radius": "15",
+      "border_width": "2",
+      "shadow_width": "0",
+      "padding": "20,15",
+      "text_horiz_alignment": "left",
+      "text_vert_alignment": "top",
+      "line_spacing": "1.4"
+    }
   }
 }

@@ -12,10 +12,20 @@ class InfosPanel:
             object_id="#infosPanel",
             anchors={"center": "center"}
         )
-        self.text = pygame_gui.elements.UITextBox("Game made by ...",
+
+        txt = ("---- Rules ----\n\n"
+                "In this game, you have 4 maps (2 without borders "
+                "and 2 with borders), as well as 3 difficulty levels "
+                "that allow you to increase the snake's speed.")
+                    
+        self.text = pygame_gui.elements.UITextBox(
+                                                    f"Game made by\n"
+                                                    f"Kabalisa Iris\n\n\n"
+                                                     f"{txt}",
                                                   manager=self.manager,
                                                   container=self.panel,
                                                   relative_rect=pygame.Rect(0, 40, 650, 420),
+                                                  object_id="#infosBox",
                                                   anchors={"center_x": "center_x", "center_y": "center_y"}
                                                   )
         self.panelButton = pygame_gui.elements.UIPanel(
