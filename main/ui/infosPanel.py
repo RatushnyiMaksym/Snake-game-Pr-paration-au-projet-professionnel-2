@@ -14,13 +14,13 @@ class InfosPanel:
         )
 
         txt = ("---- Rules ----\n\n"
-                "In this game, you have 4 maps (2 without borders "
-                "and 2 with borders), as well as 3 difficulty levels "
-                "that allow you to increase the snake's speed.")
+                "In this game, you have 4 maps, as well as 4 difficulty levels"
+                " that allow you to increase the snake's speed and points gained per fruit."
+                " Avoid obstacles, eat fruits and try to get the highest score possible!\n\n")
                     
         self.text = pygame_gui.elements.UITextBox(
                                                     f"Game made by\n"
-                                                    f"Kabalisa Iris\n\n\n"
+                                                    f"Kabalisa Iris, Ratushnyi Maksym\n\n\n"
                                                      f"{txt}",
                                                   manager=self.manager,
                                                   container=self.panel,

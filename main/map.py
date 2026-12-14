@@ -77,6 +77,15 @@ class Map:
             }
         else:
             raise ValueError("Map ID invalide (doit être entre 1 et 4).")
+                # Si la carte est fermée, ajouter les cases de la bordure comme obstacles
+        
+        if not self.wraps:
+            for x in range(self.width):
+                self.obstacles.add((x, 0))
+                self.obstacles.add((x, self.height - 1))
+            for y in range(self.height):
+                self.obstacles.add((0, y))
+                self.obstacles.add((self.width - 1, y))
 
 
 
@@ -133,11 +142,4 @@ class Map:
             )
             pygame.draw.rect(screen, (122, 74, 40), obstacle_rect) 
 
-        # Si la carte est fermée, ajouter les cases de la bordure comme obstacles
-        if not self.wraps:
-            for x in range(self.width):
-                self.obstacles.add((x, 0))
-                self.obstacles.add((x, self.height - 1))
-            for y in range(self.height):
-                self.obstacles.add((0, y))
-                self.obstacles.add((self.width - 1, y))
+
